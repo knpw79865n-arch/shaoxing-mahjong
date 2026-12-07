@@ -449,6 +449,8 @@ setInterval(() => {
   }
 }, 30_000).unref();
 
-server.listen(PORT, () => {
-  console.log(`绍兴硬爆头麻将 http://localhost:${PORT}`);
+// Bind every interface so Render (and other proxies) can reach the process.
+// The browser opens /ws on this same host: wss when the page is https.
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`绍兴硬爆头麻将 http://0.0.0.0:${PORT}`);
 });

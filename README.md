@@ -128,9 +128,10 @@ A 对 B 的牌吃/碰/明杠累计满 3 次，称为 **A 承包 B**（A 是承�
 **Render**
 
 1. 用 GitHub 账号登录 [render.com](https://render.com)
-2. New → Web Service，连接这个仓库
-3. Build Command：`npm install`，Start Command：`npm start`
-4. 实例选 Free。仓库里已有 `render.yaml`
+2. New → Web Service，连接公开仓库，分支 `main`
+3. Runtime：Node。Build Command：`npm install`。Start Command：`npm start`
+4. Node 20 或以上（`render.yaml` 里设了 `NODE_VERSION=22`）。健康检查：`GET /health`
+5. 实例选 Free。服务监听 `process.env.PORT` 和 `0.0.0.0`。网页与 WebSocket 同一来源，路径 `/ws`；页面是 https 时浏览器使用 `wss`
 
 **Fly.io**
 
